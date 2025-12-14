@@ -1,0 +1,159 @@
+<div class="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50 to-purple-50 dark:from-slate-950 dark:via-indigo-950 dark:to-purple-950 py-6 px-4">
+  <div class="container mx-auto max-w-7xl">
+
+    <!-- Modern Header Section -->
+    <div class="mb-8 relative">
+      <!-- Decorative Background -->
+      <div class="absolute inset-0 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-500 dark:via-purple-500 dark:to-pink-500 rounded-3xl blur-2xl opacity-20 -z-10"></div>
+
+      <div class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-2 border-white/50 dark:border-slate-700/50 rounded-3xl p-8 shadow-2xl">
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+          <div class="flex items-start gap-5">
+            <div class="bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-4 rounded-2xl shadow-lg">
+              <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-4xl md:text-5xl font-black mb-2">
+                <span class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400 bg-clip-text text-transparent">My Bookings</span>
+              </h1>
+              <p class="text-slate-600 dark:text-slate-400 text-lg font-medium">Track and manage all your reservations</p>
+              <div class="mt-2 flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
+                <span class="flex items-center gap-1">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+                  Total: <strong class="text-slate-700 dark:text-slate-300">{{ myBookings.length }}</strong>
+                </span>
+              </div>
+            </div>
+          </div>
+          <a routerLink="/new-booking" class="flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-700 hover:via-purple-700 hover:to-pink-700 text-white font-bold rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 hover:-translate-y-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+            Create New Booking
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="flex flex-col items-center justify-center py-20">
+      <div class="relative">
+        <div class="animate-spin rounded-full h-16 w-16 border-4 border-gray-200 dark:border-gray-700"></div>
+        <div class="animate-spin rounded-full h-16 w-16 border-4 border-blue-600 dark:border-blue-400 border-t-transparent absolute top-0 left-0"></div>
+      </div>
+      <p class="text-gray-600 dark:text-gray-400 mt-6 text-lg font-medium">Loading your bookings...</p>
+    </div>
+
+    <!-- Modern Empty State -->
+    <div *ngIf="!isLoading && myBookings.length === 0" class="relative bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-3xl p-20 text-center shadow-2xl overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 dark:from-indigo-950/30 dark:via-purple-950/30 dark:to-pink-950/30 -z-10"></div>
+      <div class="relative z-10">
+        <div class="mx-auto h-32 w-32 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 rounded-3xl flex items-center justify-center mb-8 shadow-2xl shadow-purple-500/30 animate-pulse">
+          <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+          </svg>
+        </div>
+        <h3 class="text-3xl font-black bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400 bg-clip-text text-transparent mb-3">No Reservations Found</h3>
+        <p class="text-slate-600 dark:text-slate-400 text-lg mb-10 max-w-md mx-auto">Start your journey by booking your perfect stay at our guest houses</p>
+        <a routerLink="/new-booking" class="inline-flex items-center gap-3 px-10 py-4 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-700 hover:via-purple-700 hover:to-pink-700 text-white font-bold text-lg rounded-2xl shadow-2xl hover:shadow-purple-500/50 transition-all duration-300 transform hover:scale-105">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          Explore Guest Houses
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Modern Bookings Grid -->
+    <div *ngIf="!isLoading && myBookings.length > 0" class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+
+      <div *ngFor="let b of myBookings"
+           class="group relative bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl border-2 border-slate-200 dark:border-slate-700 shadow-xl hover:shadow-2xl dark:hover:shadow-purple-500/20 transition-all duration-500 overflow-hidden flex flex-col transform hover:-translate-y-2 hover:scale-[1.02]">
+
+        <!-- Gradient Top Bar -->
+        <div class="h-1.5 bg-gradient-to-r"
+             [ngClass]="{
+               'from-amber-400 via-orange-400 to-red-400': b.status === 'Pending',
+               'from-emerald-400 via-green-500 to-teal-500': b.status === 'Approved',
+               'from-rose-400 via-red-500 to-pink-500': b.status === 'Rejected'
+             }">
+        </div>
+
+        <div class="p-6 flex-1">
+          <!-- Status Badge & Booking ID -->
+          <div class="flex justify-between items-start mb-5">
+            <span class="inline-flex items-center px-4 py-2 rounded-2xl text-xs font-black uppercase tracking-wider shadow-lg"
+                  [ngClass]="{
+                    'bg-gradient-to-r from-amber-500 to-orange-500 text-white': b.status === 'Pending',
+                    'bg-gradient-to-r from-emerald-500 to-teal-500 text-white': b.status === 'Approved',
+                    'bg-gradient-to-r from-rose-500 to-red-500 text-white': b.status === 'Rejected'
+                  }">
+              <span class="w-2 h-2 rounded-full bg-white mr-2 animate-pulse"></span>
+              {{ b.status }}
+            </span>
+            <span class="text-xs text-slate-500 dark:text-slate-400 font-mono bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-full font-bold">#{{ b.bookingId }}</span>
+          </div>
+
+          <!-- Guesthouse Name -->
+          <h3 class="text-2xl font-black bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 bg-clip-text text-transparent mb-3 group-hover:from-pink-600 group-hover:to-purple-600 transition-all">
+            {{ b.guestHouseName }}
+          </h3>
+
+          <!-- Room & Bed Info -->
+          <div class="flex items-center gap-2 mb-6">
+            <div class="bg-gradient-to-br from-indigo-100 to-purple-100 dark:from-indigo-900/30 dark:to-purple-900/30 p-2 rounded-xl">
+              <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-slate-700 dark:text-slate-300">{{ b.roomName }}</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Bed #{{ b.bedNumber }}</p>
+            </div>
+          </div>
+
+          <!-- Dates Card -->
+          <div class="bg-gradient-to-br from-slate-50 via-indigo-50 to-purple-50 dark:from-slate-800 dark:via-indigo-900/20 dark:to-purple-900/20 rounded-2xl p-5 border-2 border-indigo-100 dark:border-indigo-900/30 shadow-md">
+            <div class="flex items-center justify-between">
+              <div class="flex-1">
+                <p class="text-xs text-slate-500 dark:text-slate-400 uppercase font-black mb-1.5 tracking-wider">Check-In</p>
+                <p class="font-black text-lg text-slate-900 dark:text-white">{{ b.dateFrom | date: 'MMM dd' }}</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">{{ b.dateFrom | date: 'yyyy' }}</p>
+              </div>
+              <div class="flex items-center justify-center">
+                <div class="bg-gradient-to-r from-indigo-500 to-purple-500 p-2 rounded-xl shadow-lg">
+                  <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </div>
+              </div>
+              <div class="flex-1 text-right">
+                <p class="text-xs text-slate-500 dark:text-slate-400 uppercase font-black mb-1.5 tracking-wider">Check-Out</p>
+                <p class="font-black text-lg text-slate-900 dark:text-white">{{ b.dateTo | date: 'MMM dd' }}</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">{{ b.dateTo | date: 'yyyy' }}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rejection Note -->
+          <div *ngIf="b.status === 'Rejected' && b.remarks" class="mt-4">
+            <div class="bg-gradient-to-r from-red-50 to-rose-50 dark:from-red-900/20 dark:to-rose-900/20 border-2 border-red-200 dark:border-red-800 p-4 rounded-2xl">
+              <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-red-600 dark:text-red-400 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+                <div>
+                  <p class="text-xs font-black text-red-600 dark:text-red-400 uppercase mb-1">Rejection Reason</p>
+                  <p class="text-sm text-red-800 dark:text-red-300 font-medium">{{ b.remarks }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="bg-gradient-to-r from-slate-100 to-indigo-100 dark:from-slate-900/50 dark:to-indigo-900/30 px-6 py-4 border-t-2 border-slate-200 dark:border-slate-700">
+          <p class="text-xs text-slate-600 dark:text-slate-400 flex items-center gap-2 font-medium">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Booked on <strong class="text-slate-700 dark:text-slate-300">{{ b.createdDate | date: 'MMM dd, yyyy' }}</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

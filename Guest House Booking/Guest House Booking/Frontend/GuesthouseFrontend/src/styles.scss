@@ -1,0 +1,83 @@
+@import 'ngx-toastr/toastr'; /* <-- ADD THIS LINE */
+/* Add this to your main src/styles.css file */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global font settings - Light theme uses Inter, Dark theme uses Poppins */
+* {
+  font-family: 'Inter', sans-serif;
+}
+
+.dark * {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Admin panel specific font settings - ensure theme fonts apply to all admin components */
+app-admin-layout *,
+app-admin-dashboard *,
+app-admin-sidebar *,
+app-admin-topbar *,
+app-guesthouse-form *,
+app-guesthouse-list *,
+app-room-form *,
+app-room-list *,
+app-bed-form *,
+app-bed-list *,
+app-booking-list *,
+app-user-form *,
+app-audit-log * {
+  font-family: 'Inter', sans-serif !important;
+}
+
+.dark app-admin-layout *,
+.dark app-admin-dashboard *,
+.dark app-admin-sidebar *,
+.dark app-admin-topbar *,
+.dark app-guesthouse-form *,
+.dark app-guesthouse-list *,
+.dark app-room-form *,
+.dark app-room-list *,
+.dark app-bed-form *,
+.dark app-bed-list *,
+.dark app-booking-list *,
+.dark app-user-form *,
+.dark app-audit-log * {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+/* Logo text color - theme responsive */
+:root {
+  --logo-text-color: #297AFF;
+}
+
+.dark {
+  --logo-text-color: #ffffff;
+}
+
+/* This styles the "active" sidebar link like in your image */
+.nav-link {
+  @apply flex items-center px-6 py-3 text-gray-600 dark:text-gray-300 font-medium transition-all duration-200;
+}
+
+.nav-link:hover {
+  @apply bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white;
+}
+
+.nav-link.active {
+  @apply bg-blue-50 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 border-r-4 border-blue-600 dark:border-blue-400;
+}
+
+/* New admin sidebar navigation styles */
+.nav-link-admin {
+  @apply flex items-center px-4 py-3 text-white/80 font-medium transition-all duration-300 rounded-xl;
+}
+
+.nav-link-admin:hover {
+  @apply bg-white/10 text-white transform translate-x-1;
+}
+
+.nav-link-admin.active-admin {
+  @apply bg-white/20 text-white shadow-lg border-l-4 border-white;
+}
